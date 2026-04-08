@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopZone - E-Commerce</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <!-- Animated particles background -->
+  <div class="nav-particles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="nav-logo">
+    <span class="logo-icon">🛍️</span>
+    <span class="logo-text">Shop<span class="logo-accent">Zone</span></span>
+  </div>
+
+  <div class="nav-search">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search for products, brands..." oninput="filterProducts()">
+      <button class="search-btn">Search</button>
+    </div>
+  </div>
+
+  <div class="nav-icons">
+    <!-- Profile -->
+    <div class="profile-wrapper">
+      <div class="nav-icon" onclick="toggleProfile()">
+        <div class="icon-circle">
+          <i class="fa fa-user"></i>
+        </div>
+        <span>Profile</span>
+      </div>
+      <div class="profile-dropdown" id="profileDropdown">
+        <div class="profile-header">
+          <div class="profile-avatar">JD</div>
+          <p><b>John Doe</b></p>
+          <p class="profile-email">john@example.com</p>
+        </div>
+        <a href="#"><i class="fa fa-box"></i> My Orders</a>
+        <a href="#"><i class="fa fa-heart"></i> Wishlist</a>
+        <a href="#"><i class="fa fa-cog"></i> Settings</a>
+        <a href="#" class="logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+
+    <!-- Cart -->
+    <div class="nav-icon" onclick="toggleCart()">
+      <div class="icon-circle cart-icon-circle">
+        <i class="fa fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </div>
+      <span>Cart</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Banner -->
+<div class="hero">
+  <h2>🔥 Big Sale — Up to 50% Off!</h2>
+  <p>Shop the latest trends in fashion, electronics & more</p>
+</div>
+
+<!-- Top Sales Live Scroller -->
+<div class="topsales-bar">
+  <div class="topsales-label"><i class="fa fa-fire"></i> Top Sales</div>
+  <div class="topsales-track-wrap">
+    <div class="topsales-track" id="topsalesTrack"></div>
+  </div>
+</div>
+
+<!-- Category Filter -->
+<div class="categories">
+  <button class="cat-btn active" onclick="filterCategory('all', this)">All</button>
+  <button class="cat-btn" onclick="filterCategory('mobiles', this)">📱 Mobiles</button>
+  <button class="cat-btn" onclick="filterCategory('clothing', this)">👕 Clothing</button>
+  <button class="cat-btn" onclick="filterCategory('electronics', this)">💻 Electronics</button>
+  <button class="cat-btn" onclick="filterCategory('laptops', this)">🖥️ Laptops</button>
+  <button class="cat-btn" onclick="filterCategory('footwear', this)">👟 Footwear</button>
+  <button class="cat-btn" onclick="filterCategory('chappals', this)">👡 Chappals</button>
+  <button class="cat-btn" onclick="filterCategory('accessories', this)">🎒 Accessories</button>
+  <button class="cat-btn" onclick="filterCategory('appliances', this)">🏠 Appliances</button>
+  <button class="cat-btn" onclick="filterCategory('airconditioners', this)">❄️ Air Conditioners</button>
+</div>
+
+<!-- Products Grid -->
+<div class="products-section">
+  <div id="products"></div>
+  <p id="noResults" style="display:none; text-align:center; color:#888; font-size:18px; margin-top:40px;">No products found 😕</p>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="product-modal" id="productModal">
+  <button class="modal-close" onclick="closeModal()"><i class="fa fa-times"></i></button>
+  <div class="modal-content">
+    <div class="modal-left">
+      <img id="modalImg" src="" alt="">
+      <div id="modalThumbs" class="modal-thumbs"></div>
+      <div class="modal-badges">
+        <span class="badge-category" id="modalCategory"></span>
+        <span class="badge-stock">&#9989; In Stock</span>
+      </div>
+    </div>
+    <div class="modal-right">
+      <h2 id="modalName"></h2>
+      <div class="modal-stars" id="modalStars"></div>
+      <div class="modal-price" id="modalPrice"></div>
+      <div class="modal-desc-title">About this product</div>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-features" id="modalFeatures"></div>
+      <div id="modalSpecs"></div>
+      <div id="modalEmi"></div>
+      <div class="modal-qty">
+        <span>Quantity:</span>
+        <div class="qty-controls">
+          <button onclick="changeModalQty(-1)">&minus;</button>
+          <span id="modalQty">1</span>
+          <button onclick="changeModalQty(1)">+</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-cart-btn" id="modalCartBtn"><i class="fa fa-shopping-cart"></i> Add to Cart</button>
+        <button class="modal-wish-btn"><i class="fa fa-heart"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button onclick="toggleCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">Total: <b id="cartTotal">₹0</b></div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+  <p id="emptyCart" style="text-align:center; color:#aaa; margin-top:40px;">Your cart is empty 🛒</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

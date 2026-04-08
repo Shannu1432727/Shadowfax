@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product - ShopZone</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="product.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-particles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="nav-logo" onclick="window.location='index.html'" style="cursor:pointer">
+    <span class="logo-icon">🛍️</span>
+    <span class="logo-text">Shop<span class="logo-accent">Zone</span></span>
+  </div>
+  <div class="nav-search">
+    <div class="search-box">
+      <i class="fa fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search for products, brands...">
+      <button class="search-btn" onclick="window.location='index.html'">Search</button>
+    </div>
+  </div>
+  <div class="nav-icons">
+    <div class="profile-wrapper">
+      <div class="nav-icon" onclick="toggleProfile()">
+        <div class="icon-circle"><i class="fa fa-user"></i></div>
+        <span>Profile</span>
+      </div>
+      <div class="profile-dropdown" id="profileDropdown">
+        <div class="profile-header">
+          <div class="profile-avatar">JD</div>
+          <p><b>John Doe</b></p>
+          <p class="profile-email">john@example.com</p>
+        </div>
+        <a href="#"><i class="fa fa-box"></i> My Orders</a>
+        <a href="#"><i class="fa fa-heart"></i> Wishlist</a>
+        <a href="#"><i class="fa fa-cog"></i> Settings</a>
+        <a href="#" class="logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+    <div class="nav-icon" onclick="toggleCart()">
+      <div class="icon-circle cart-icon-circle">
+        <i class="fa fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartCount">0</span>
+      </div>
+      <span>Cart</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="index.html"><i class="fa fa-home"></i> Home</a>
+  <span>/</span>
+  <a href="index.html" id="breadCat">Products</a>
+  <span>/</span>
+  <span id="breadName">Product</span>
+</div>
+
+<!-- Product Detail Page -->
+<div class="pd-page" id="pdPage">
+
+  <!-- Top Section: Images + Info -->
+  <div class="pd-top">
+
+    <!-- Left: Image Gallery -->
+    <div class="pd-gallery">
+      <div class="pd-main-img-wrap">
+        <img id="pdMainImg" src="" alt="">
+        <span class="pd-discount-badge">50% OFF</span>
+      </div>
+      <div class="pd-thumbs" id="pdThumbs"></div>
+    </div>
+
+    <!-- Right: Product Info -->
+    <div class="pd-info">
+      <div class="pd-category" id="pdCategory"></div>
+      <h1 id="pdName"></h1>
+      <div class="pd-stars" id="pdStars"></div>
+
+      <div class="pd-price-block">
+        <span class="pd-price-now" id="pdPriceNow"></span>
+        <span class="pd-price-mrp" id="pdPriceMrp"></span>
+        <span class="pd-price-off">50% OFF</span>
+      </div>
+
+      <p class="pd-desc" id="pdDesc"></p>
+
+      <div class="pd-features" id="pdFeatures"></div>
+
+      <div class="pd-badge-row">
+        <span class="pd-badge"><i class="fa fa-check-circle"></i> In Stock</span>
+        <span class="pd-badge"><i class="fa fa-truck"></i> Free Delivery</span>
+        <span class="pd-badge"><i class="fa fa-undo"></i> Easy Returns</span>
+      </div>
+
+      <div class="pd-qty-row">
+        <span>Quantity:</span>
+        <div class="qty-controls">
+          <button onclick="changePdQty(-1)">−</button>
+          <span id="pdQty">1</span>
+          <button onclick="changePdQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="pd-actions">
+        <button class="pd-cart-btn" id="pdCartBtn"><i class="fa fa-shopping-cart"></i> Add to Cart</button>
+        <button class="pd-wish-btn"><i class="fa fa-heart"></i></button>
+      </div>
+
+      <!-- EMI -->
+      <div id="pdEmi"></div>
+    </div>
+  </div>
+
+  <!-- Specs Section -->
+  <div class="pd-section" id="pdSpecsSection" style="display:none">
+    <h2 class="pd-section-title"><i class="fa fa-list-alt"></i> Specifications</h2>
+    <table class="pd-specs-table" id="pdSpecsTable"></table>
+  </div>
+
+  <!-- Related Products -->
+  <div class="pd-section">
+    <h2 class="pd-section-title"><i class="fa fa-th-large"></i> Related Products</h2>
+    <div class="pd-related" id="pdRelated"></div>
+  </div>
+
+</div>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button onclick="toggleCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">Total: <b id="cartTotal">₹0</b></div>
+    <button class="checkout-btn">Proceed to Checkout</button>
+  </div>
+  <p id="emptyCart" style="text-align:center; color:#aaa; margin-top:40px;">Your cart is empty 🛒</p>
+</div>
+
+<script src="script.js"></script>
+<script src="product.js"></script>
+</body>
+</html>
